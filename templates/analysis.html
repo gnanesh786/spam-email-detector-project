@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dataset analysis · Spam Check{% endblock %}
+{% block content %}
+<header>
+  <h1>What's in the dataset</h1>
+  <p>{{ "{:,}".format(eda.total) }} unique messages from <code>{{ eda.source }}</code>
+     ({{ eda.duplicates_removed }} exact duplicates removed so the same text can't appear in both training and test sets).</p>
+</header>
+
+<section class="panel">
+  <h2>Spam ratio</h2>
+  <div class="stack" role="img" aria-label="{{ eda.spam_ratio }}% spam">
+    <div class="stack-spam" style="width: {{ eda.spam_ratio }}%"></div>
+  </div>
+  <p class="legend">
+    <span class="dot spam"></span>Spam: <b>{{ "{:,}".format(eda.spam) }}</b> ({{ eda.spam_ratio }}%)
+    &nbsp;&nbsp;<span class="dot ham"></span>Ham (legitimate): <b>{{ "{:,}".format(eda.ham) }}</b> ({{ (100 - eda.spam_ratio) | round(1) }}%)
+  </p>
+  <p class="note">The classes are imbalanced, so accuracy alone is misleading: a model that always says "ham" would score about {{ (100 - eda.spam_ratio) | round(1) }}%. That's why precision and recall matter.</p>
+</section>
+
+<section class="panel">
+  <h2>Message length</h2>
+  <table class="plain">
+    <thead><tr><th></th><th>Average characters</th><th>Median characters</th><th>Average words</th><th>Longest</th></tr></thead>
+    <tbody>
+      <tr><th>Spam</th><td>{{ eda.length.spam.mean_chars }}</td><td>{{ eda.length.spam.median_chars | int }}</td><td>{{ eda.length.spam.mean_words }}</td><td>{{ eda.length.spam.max_chars }}</td></tr>
+      <tr><th>Ham</th><td>{{ eda.length.ham.mean_chars }}</td><td>{{ eda.length.ham.median_chars | int }}</td><td>{{ eda.length.ham.mean_words }}</td><td>{{ eda.length.ham.max_chars }}</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Share of each class by length (characters)</h3>
+  {% set sp_total = eda.spam %}{% set hm_total = eda.ham %}
+  <div class="hist">
+    {% for b in eda.length.bins %}
+    {% set sp = (eda.length.spam_hist[loop.index0] / sp_total * 100) %}
+    {% set hm = (eda.length.ham_hist[loop.index0] / hm_total * 100) %}
+    <div class="hcol">
+      <div class="hbars">
+        <div class="hbar spam" style="height: {{ sp * 2.2 }}px" title="Spam {{ sp | round(1) }}%"></div>
+        <div class="hbar ham" style="height: {{ hm * 2.2 }}px" title="Ham {{ hm | round(1) }}%"></div>
+      </div>
+      <span class="hlabel">{{ b }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="legend"><span class="dot spam"></span>Spam &nbsp;&nbsp;<span class="dot ham"></span>Ham</p>
+</section>
+
+<section class="panel two">
+  {% for title, words, cls in [("Most common words in spam", eda.top_spam, "spam"), ("Most common words in ham", eda.top_ham, "ham")] %}
+  <div>
+    <h2>{{ title }}</h2>
+    {% set top = words[0].count %}
+    <ul class="bars">
+      {% for w in words %}
+      <li><span class="w">{{ w.word }}</span><span class="b"><i class="{{ cls }}" style="width: {{ w.count / top * 100 }}%"></i></span><span class="c">{{ w.count }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

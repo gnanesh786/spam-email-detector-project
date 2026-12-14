@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Check a message · Spam Check{% endblock %}
+{% block content %}
+<header>
+  <h1>Is this message spam?</h1>
+  <p>Paste a message and compare predictions from multiple machine-learning models trained on the SMS Spam Collection.</p>
+</header>
+
+<section class="panel">
+  <label for="message">Email or message text</label>
+  <textarea id="message" rows="8" placeholder="Paste the message here…"></textarea>
+
+  <div class="actions">
+    <button id="check" type="button">Check message</button>
+    <button id="sample-spam" class="ghost" type="button">Try a spam example</button>
+    <button id="sample-ham" class="ghost" type="button">Try a normal example</button>
+    <button id="clear" class="ghost" type="button">Clear</button>
+  </div>
+
+  <div id="result" class="result" hidden aria-live="polite">
+    <div class="verdict"><span id="verdict-text"></span><span id="verdict-pct"></span></div>
+    <div class="meter" role="img" aria-label="Spam probability"><div id="meter-fill"></div></div>
+    <p id="verdict-note"></p>
+    <div id="signals-wrap" hidden>
+      <h2>Words that pushed it toward spam</h2>
+      <ul id="signals" class="chips"></ul>
+    </div>
+    <div id="all-wrap" hidden>
+      <h2>What each model says</h2>
+      <table class="plain"><tbody id="all-models"></tbody></table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='script.js') }}"></script>{% endblock %}

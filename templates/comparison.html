@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Model comparison · Spam Check{% endblock %}
+{% block content %}
+<header>
+  <h1>Which classifier works best?</h1>
+  <p>All three models use the same TF-IDF features and the same 80/20 split. Scores are measured on {{ test_size }} unseen test messages ({{ (test_size * eda.spam_ratio / 100) | round | int }} of them spam).</p>
+</header>
+
+<section class="panel">
+  <div class="scroll">
+  <table class="plain cmp">
+    <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>Train time</th><th>Per message</th></tr></thead>
+    <tbody>
+      {% for m in models %}
+      <tr {% if m.key == best %}class="best"{% endif %}>
+        <th>{{ m.name }}{% if m.key == best %} <span class="tag">best F1</span>{% endif %}</th>
+        <td>{{ m.accuracy }}%</td><td>{{ m.precision }}%</td><td>{{ m.recall }}%</td><td>{{ m.f1 }}%</td>
+        <td>{{ m.train_s }} s</td><td>{{ m.ms_per_msg }} ms</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><b>Precision</b>: of the messages flagged as spam, how many really were. <b>Recall</b>: of all real spam, how much was caught. <b>F1</b> balances the two.</p>
+</section>
+
+<section class="panel">
+  <h2>Metrics side by side</h2>
+  {% for metric, label in [("accuracy","Accuracy"),("precision","Precision"),("recall","Recall")] %}
+  <h3>{{ label }}</h3>
+  <ul class="bars wide">
+    {% for m in models %}
+    <li><span class="w">{{ m.name }}</span><span class="b"><i class="{{ 'ham' if m.key == best else 'neutral' }}" style="width: {{ m[metric] }}%"></i></span><span class="c">{{ m[metric] }}%</span></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Mistakes each model made</h2>
+  <div class="scroll">
+  <table class="plain cmp">
+    <thead><tr><th>Model</th><th>Spam caught</th><th>Spam missed</th><th>Good mail wrongly flagged</th><th>Good mail passed</th></tr></thead>
+    <tbody>
+      {% for m in models %}
+      <tr><th>{{ m.name }}</th><td>{{ m.tp }}</td><td>{{ m.fn }}</td><td>{{ m.fp }}</td><td>{{ m.tn }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="note">For a spam filter, wrongly flagging real mail (third column) is usually the costlier mistake, since people can miss something important. Missed spam (second column) is just annoying.</p>
+</section>
+{% endblock %}

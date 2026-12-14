@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Spam Check{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <span class="brand">Spam Check</span>
+    <a href="{{ url_for('index') }}" {% if page == 'check' %}aria-current="page"{% endif %}>Check a message</a>
+    <a href="{{ url_for('analysis') }}" {% if page == 'analysis' %}aria-current="page"{% endif %}>Dataset analysis</a>
+    <a href="{{ url_for('comparison') }}" {% if page == 'comparison' %}aria-current="page"{% endif %}>Model comparison</a>
+  </nav>
+  <main>{% block content %}{% endblock %}</main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

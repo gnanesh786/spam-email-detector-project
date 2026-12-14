@@ -1,0 +1,221 @@
+{
+  "eda": {
+    "source": "spam.tsv",
+    "total": 5169,
+    "duplicates_removed": 403,
+    "spam": 653,
+    "ham": 4516,
+    "spam_ratio": 12.6,
+    "length": {
+      "spam": {
+        "mean_chars": 137.7,
+        "median_chars": 148.0,
+        "mean_words": 23.7,
+        "max_chars": 223
+      },
+      "ham": {
+        "mean_chars": 70.9,
+        "median_chars": 53.0,
+        "mean_words": 14.2,
+        "max_chars": 910
+      },
+      "bins": [
+        "0-40",
+        "41-80",
+        "81-120",
+        "121-160",
+        "161-200",
+        "201-300",
+        "300+"
+      ],
+      "spam_hist": [
+        9,
+        38,
+        77,
+        476,
+        52,
+        1,
+        0
+      ],
+      "ham_hist": [
+        1610,
+        1534,
+        642,
+        539,
+        91,
+        67,
+        33
+      ]
+    },
+    "top_spam": [
+      {
+        "word": "free",
+        "count": 195
+      },
+      {
+        "word": "txt",
+        "count": 134
+      },
+      {
+        "word": "ur",
+        "count": 119
+      },
+      {
+        "word": "stop",
+        "count": 111
+      },
+      {
+        "word": "mobile",
+        "count": 109
+      },
+      {
+        "word": "text",
+        "count": 108
+      },
+      {
+        "word": "claim",
+        "count": 96
+      },
+      {
+        "word": "reply",
+        "count": 96
+      },
+      {
+        "word": "www",
+        "count": 83
+      },
+      {
+        "word": "prize",
+        "count": 82
+      },
+      {
+        "word": "just",
+        "count": 68
+      },
+      {
+        "word": "cash",
+        "count": 65
+      },
+      {
+        "word": "new",
+        "count": 64
+      },
+      {
+        "word": "150p",
+        "count": 64
+      },
+      {
+        "word": "won",
+        "count": 61
+      }
+    ],
+    "top_ham": [
+      {
+        "word": "gt",
+        "count": 288
+      },
+      {
+        "word": "lt",
+        "count": 287
+      },
+      {
+        "word": "just",
+        "count": 282
+      },
+      {
+        "word": "ok",
+        "count": 256
+      },
+      {
+        "word": "ll",
+        "count": 233
+      },
+      {
+        "word": "got",
+        "count": 227
+      },
+      {
+        "word": "know",
+        "count": 226
+      },
+      {
+        "word": "like",
+        "count": 224
+      },
+      {
+        "word": "good",
+        "count": 217
+      },
+      {
+        "word": "come",
+        "count": 214
+      },
+      {
+        "word": "ur",
+        "count": 203
+      },
+      {
+        "word": "time",
+        "count": 193
+      },
+      {
+        "word": "love",
+        "count": 186
+      },
+      {
+        "word": "day",
+        "count": 185
+      },
+      {
+        "word": "going",
+        "count": 164
+      }
+    ]
+  },
+  "models": [
+    {
+      "key": "lr",
+      "name": "Logistic Regression",
+      "accuracy": 95.65,
+      "precision": 97.78,
+      "recall": 67.18,
+      "f1": 79.64,
+      "tn": 901,
+      "fp": 2,
+      "fn": 43,
+      "tp": 88,
+      "train_s": 0.55,
+      "ms_per_msg": 0.113
+    },
+    {
+      "key": "svm",
+      "name": "Support Vector Machine",
+      "accuracy": 97.97,
+      "precision": 93.65,
+      "recall": 90.08,
+      "f1": 91.83,
+      "tn": 895,
+      "fp": 8,
+      "fn": 13,
+      "tp": 118,
+      "train_s": 15.54,
+      "ms_per_msg": 0.532
+    },
+    {
+      "key": "xgb",
+      "name": "XGBoost",
+      "accuracy": 97.0,
+      "precision": 97.17,
+      "recall": 78.63,
+      "f1": 86.92,
+      "tn": 900,
+      "fp": 3,
+      "fn": 28,
+      "tp": 103,
+      "train_s": 17.94,
+      "ms_per_msg": 0.135
+    }
+  ],
+  "best": "svm",
+  "test_size": 1034
+}
